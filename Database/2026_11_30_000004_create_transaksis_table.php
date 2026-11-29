@@ -11,13 +11,15 @@ return new class extends Migration
         Schema::create('transaksis', function (Blueprint $table) {
             $table->id();
             $table->string('kode_transaksi', 30)->unique();
-            $table->foreignId('pelanggan_id')->constrained('pelanggans')->cascadeOnDelete();
+            $table->foreignId('motor_id')->constrained('motors')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->dateTime('tanggal_masuk');
+            $table->dateTime('tanggal_booking')->nullable();
+            $table->dateTime('tanggal_masuk')->nullable();
             $table->text('keluhan');
+            $table->unsignedInteger('biaya_bubutan')->default(0);
             $table->unsignedBigInteger('total_biaya')->default(0);
-            $table->enum('status', ['antri', 'dikerjakan', 'selesai', 'lunas'])->default('antri');
-            $table->text('catatan')->nullable();
+            $table->enum('status', ['booking', 'dibongkar', 'pengerjaan', 'selesai', 'test_ride', 'dibayar'])->default('booking');
+            $table->text('catatan_progres')->nullable();
             $table->timestamps();
         });
     }
